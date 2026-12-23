@@ -186,10 +186,6 @@ export default function Contact({ contact, meta }) {
             <a href="#home" className="transition hover:text-sky-300">
               Back to Top ↑
             </a>
-            <span className="hidden text-slate-700 sm:inline">|</span>
-            <span className="hidden text-slate-500 sm:inline">
-              React · Vite · Tailwind · Framer Motion
-            </span>
           </div>
         </div>
       </footer>
