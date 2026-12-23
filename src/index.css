@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy-950: #040814;
+  --color-navy-900: #081024;
+  --color-navy-850: #0c1733;
+  --color-navy-800: #112042;
+  --color-crimson: #e11d48;
+  --color-crimson-deep: #be123c;
+  --color-gold: #f59e0b;
+  --color-gold-bright: #fbbf24;
+  --color-arc: #38bdf8;
+  --color-arc-bright: #00d4ff;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-base: #040814;
+  --hud-line: rgba(56, 189, 248, 0.075);
+  --hud-line-strong: rgba(56, 189, 248, 0.16);
+}
+
+html {
+  background-color: var(--bg-base);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Subtle tactical command-center grid background */
+.hud-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hud-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Subtle hexagonal armor texture */
+.hex-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='98' viewBox='0 0 56 98' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%2338bdf8' stroke-opacity='0.04' stroke-width='1'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%23f59e0b' stroke-opacity='0.025' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 56px 98px;
+}
+
+/* Angled chamfered panels */
+.clip-chamfer {
+  clip-path: polygon(
+    0 14px,
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+.clip-chamfer-sm {
+  clip-path: polygon(
+    0 9px,
+    9px 0,
+    100% 0,
+    100% calc(100% - 9px),
+    calc(100% - 9px) 100%,
+    0 100%
+  );
+}
+
+.clip-btn {
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+}
+
+/* Subtle scanline atmosphere */
+.scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(2, 6, 23, 0.22) 4px
+  );
+}
+
+/* Metallic hero headline gradient */
+.hero-name-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 52%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-accent-gradient {
+  background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 45%, #e11d48 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glow utilities */
+.glow-arc {
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.28), inset 0 0 18px rgba(56, 189, 248, 0.08);
+}
+
+.glow-crimson {
+  box-shadow: 0 0 28px rgba(225, 29, 72, 0.34);
+}
+
+.glow-gold {
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.28);
+}
+
+/* Keyframes for SVG tactical rings */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse-slow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulse-core {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+/* Subtle shimmering border/sheen accent */
+@keyframes scan-sweep {
+  0% { transform: translateY(-100%); opacity: 0; }
+  30% { opacity: 0.35; }
+  70% { opacity: 0.35; }
+  100% { transform: translateY(320%); opacity: 0; }
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 6.5s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 42s linear infinite;
+  transform-origin: center;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-reverse-slow 28s linear infinite;
+  transform-origin: center;
+}
+
+.animate-pulse-core {
+  animation: pulse-core 4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #040814;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1e3a5f, #be123c);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #38bdf8, #e11d48);
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-spin-slow,
+  .animate-spin-reverse-slow,
+  .animate-pulse-core,
+  .animate-scan-sweep {
+    animation: none !important;
+  }
+}
+
+/* Print layout for Resume Dossier modal */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  body > #root > div > *:not(.print-resume-root) {
+    display: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-resume-root {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .print-resume-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
